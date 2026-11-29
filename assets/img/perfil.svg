@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="title desc">
+  <title id="title">Imagen de perfil de ejemplo</title>
+  <desc id="desc">Ilustración minimalista de una persona sobre un fondo azul claro.</desc>
+  <rect width="600" height="600" rx="300" fill="#eaf0f4"/>
+  <circle cx="300" cy="220" r="112" fill="#315f83"/>
+  <path d="M104 560c16-126 93-202 196-202s180 76 196 202" fill="#244966"/>
+  <path d="M236 240c20 18 108 18 128 0" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="260" cy="205" r="9" fill="#ffffff"/>
+  <circle cx="340" cy="205" r="9" fill="#ffffff"/>
+  <text x="300" y="535" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#ffffff">REEMPLAZA ESTA IMAGEN</text>
+</svg>

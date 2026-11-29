@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portafolio personal de Jesús, desarrollador de software.">
+  <meta name="theme-color" content="#ffffff">
+  <title>JDev | Portafolio personal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/index.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/opiniones.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navegación principal">
+      <a class="brand" href="index.html" aria-label="JDev, inicio">J<span>Dev.</span></a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a class="active" href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="vistas/proyectos.html">Proyectos</a></li>
+        <li><a href="vistas/propuesta.html">Propuesta de valor</a></li>
+        <li><a class="nav-contact" href="#contacto">Contacto <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> DISPONIBLE PARA NUEVOS RETOS</p>
+        <h1>Hola, soy <span>Jesús.</span><br>Desarrollador de software.</h1>
+        <p class="hero-description">Me interesa crear soluciones digitales funcionales, intuitivas y bien estructuradas que ayuden a resolver necesidades reales. Disfruto aprender nuevas tecnologías y transformar ideas en proyectos útiles.</p>
+        <div class="button-row">
+          <a class="button button-primary" href="vistas/proyectos.html">Ver mis proyectos <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#contacto">Hablemos</a>
+        </div>
+        <div class="hero-meta">
+          <span>HTML · CSS · JavaScript · Python · JAVA</span>
+          <span>Colombia</span>
+        </div>
+      </div>
+      <div class="hero-profile">
+        <img class="profile-photo" src="assets/img/perfil.svg" alt="Imagen representativa del perfil de Jesús">
+        <span class="profile-caption">Desarrollo · Aprendizaje · Tecnología</span>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="biografia">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">UN POCO SOBRE MÍ</p>
+          <h2>Aprender, construir y mejorar.</h2>
+          <p>Mi formación y mis intereses se conectan con la creación de herramientas tecnológicas útiles.</p>
+        </div>
+        <div class="bio-grid">
+          <article class="bio-card">
+            <span class="card-number">01</span>
+            <h3>Formación</h3>
+            <p>Estudiante de Tecnología en Sistemas de Información, con interés en fortalecer mis conocimientos de desarrollo web y programación.</p>
+          </article>
+          <article class="bio-card">
+            <span class="card-number">02</span>
+            <h3>Intereses</h3>
+            <p>Desarrollo web, automatización con Python, administración de sistemas y despliegue de aplicaciones.</p>
+          </article>
+          <article class="bio-card">
+            <span class="card-number">03</span>
+            <h3>Enfoque</h3>
+            <p>Me gusta analizar problemas, aprender nuevas herramientas y convertir ideas en soluciones claras y funcionales.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="contacto">
+      <div class="contact-layout">
+        <div class="contact-copy">
+          <p class="eyebrow">¿TIENES UNA IDEA?</p>
+          <h2>Hablemos de tu próximo proyecto.</h2>
+          <p>Cuéntame qué necesitas. Completa el formulario para preparar un mensaje de contacto y poder enviarlo a través de tu aplicación de correo o contacta directamente en las redes sociales.</p>
+          <div class="social-links">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" type="text" maxlength="60" autocomplete="given-name" required>
+              <small class="field-error" id="nombre-error"></small>
+            </div>
+            <div class="form-field">
+              <label for="apellidos">Apellidos</label>
+              <input id="apellidos" name="apellidos" type="text" maxlength="60" autocomplete="family-name" required>
+              <small class="field-error" id="apellidos-error"></small>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="correo">Correo electrónico</label>
+              <input id="correo" name="correo" type="email" autocomplete="email" required>
+              <small class="field-error" id="correo-error"></small>
+            </div>
+            <div class="form-field">
+              <label for="telefono">Teléfono</label>
+              <input id="telefono" name="telefono" type="tel" inputmode="tel" maxlength="20" autocomplete="tel">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="descripcion">Descripción del proyecto</label>
+            <textarea id="descripcion" name="descripcion" rows="5" required placeholder="Cuéntame brevemente qué tienes en mente..."></textarea>
+          </div>
+          <button class="button button-primary form-submit" type="submit">Enviar correo <span aria-hidden="true">↗</span></button>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          <p class="form-note">El formulario prepara un correo mediante la aplicación de email del dispositivo.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="opiniones">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">OPINIONES</p>
+          <h2>Tu experiencia y opinión.</h2>
+          <p>Si me conoces por mis estudios, proyectos o cualquier otra experiencia, puedes compartir aquí tu opinión.</p>
+        </div>
+
+        <form class="contact-form opinion-form" id="opinion-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="opinion-nombre">Tu nombre</label>
+              <input id="opinion-nombre" name="nombre" type="text" maxlength="60" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="opinion-relacion">¿Cómo conoces a Jesús?</label>
+              <input id="opinion-relacion" name="relacion" type="text" maxlength="60" placeholder="Ej. Compañero de estudio" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="opinion-contexto">Nombre del proyecto, actividad o contexto (opcional)</label>
+            <input id="opinion-contexto" name="contexto" type="text" maxlength="80" placeholder="Ej. Proyecto Backend o Actividad académica">
+          </div>
+          <div class="form-field">
+            <label for="opinion-mensaje">Tu opinión</label>
+            <textarea id="opinion-mensaje" name="mensaje" rows="5" maxlength="500" placeholder="Escribe tu experiencia o comentario..." required></textarea>
+          </div>
+          <button class="button button-primary form-submit" type="submit">Guardar opinión</button>
+          <p class="form-feedback" id="opinion-feedback" role="status" aria-live="polite"></p>
+          <p class="form-note">Las opiniones de esta demostración se guardan únicamente en el navegador donde se escriben.</p>
+        </form>
+        <div class="testimonial-grid" id="opinion-list" aria-live="polite">
+          <!-- Cinco opiniones iniciales de ejemplo; permanecen debajo del formulario -->
+          <article class="testimonial">
+            <p>“Se destaca por su interés en aprender y buscar soluciones cuando aparece un desafío.”</p>
+            <strong>Compañero de estudio</strong>
+            <span>Formación académica</span>
+          </article>
+          <article class="testimonial">
+            <p>“Tiene iniciativa para investigar nuevas herramientas y aplicarlas en sus proyectos.”</p>
+            <strong>Compañero de proyecto</strong>
+            <span>Desarrollo de una aplicación</span>
+          </article>
+          <article class="testimonial">
+            <p>“Es una persona responsable, perseverante y comprometida con lo que se propone.”</p>
+            <strong>Conocido</strong>
+            <span>Experiencia personal</span>
+          </article>
+          <article class="testimonial">
+            <p>“Aporta ideas, escucha sugerencias y busca mejorar el resultado del trabajo.”</p>
+            <strong>Compañero de estudio</strong>
+            <span>Actividades académicas</span>
+          </article>
+          <article class="testimonial">
+            <p>“Demuestra curiosidad por la tecnología y disposición para seguir fortaleciendo sus conocimientos.”</p>
+            <strong>Compañero de proyecto</strong>
+            <span>Trabajo práctico</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand brand-light" href="index.html">J<span>Dev.</span></a>
+      <p>Portafolio personal · Desarrollo de software</p>
+      <p>© <span class="current-year"></span> Proyecto académico.</p>
+    </div>
+  </footer>
+</body>
+</html>

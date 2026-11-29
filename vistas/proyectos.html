@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Proyectos personales y académicos de Jesús.">
+  <meta name="theme-color" content="#ffffff">
+  <title>JDev | Proyectos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/proyectos.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/proyectos.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navegación principal">
+      <a class="brand" href="../index.html" aria-label="JDev, inicio">J<span>Dev.</span></a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a class="active" href="proyectos.html" aria-current="page">Proyectos</a></li>
+        <li><a href="propuesta.html">Propuesta de valor</a></li>
+        <li><a class="nav-contact" href="../index.html#contacto">Contacto <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-main container">
+    <section class="page-intro">
+      <p class="eyebrow">TRABAJO Y APRENDIZAJE</p>
+      <h1>Proyectos que convierten ideas en <span>soluciones.</span></h1>
+      <p>Una selección de ejercicios, desarrollos personales y proyectos académicos en los que he aplicado mis conocimientos.</p>
+    </section>
+
+    <section class="filter-panel" aria-label="Filtros de proyectos">
+      <div>
+        <p class="eyebrow">EXPLORA</p>
+        <h2>Mis proyectos</h2>
+      </div>
+      <div class="filters">
+        <div class="form-field">
+          <label for="filter-category">Categoría</label>
+          <select id="filter-category">
+            <option value="all">Todas</option>
+            <option value="web">Desarrollo web</option>
+            <option value="desktop">Aplicación de escritorio</option>
+            <option value="backend">Backend / API REST</option>
+            <option value="python">Python</option>
+            <option value="systems">Infraestructura</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="search-project">Buscar</label>
+          <input id="search-project" type="search" placeholder="Nombre del proyecto...">
+        </div>
+        <div class="filter-actions">
+          <button class="button button-secondary" id="clear-filters" type="button">Limpiar filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="results-bar">
+      <p id="results-count" aria-live="polite">Cargando proyectos...</p>
+      <p>Portafolio personal</p>
+    </div>
+    <section class="project-grid" id="project-grid" aria-label="Listado de proyectos">
+      <p class="loading-message">Cargando proyectos...</p>
+    </section>
+    <div class="pagination" id="pagination" aria-label="Paginación de proyectos"></div>
+  </main>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <aside class="project-sidebar" id="project-sidebar" aria-hidden="true" aria-labelledby="sidebar-title">
+    <div class="sidebar-header">
+      <div>
+        <p class="eyebrow">DETALLE DEL PROYECTO</p>
+        <h2 id="sidebar-title">Proyecto</h2>
+      </div>
+      <button class="icon-button" id="close-sidebar" type="button" aria-label="Cerrar detalle">×</button>
+    </div>
+    <div class="project-detail" id="project-detail"></div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand brand-light" href="../index.html">J<span>Dev.</span></a>
+      <p>Portafolio personal · Desarrollo de software</p>
+      <p>© <span class="current-year"></span> Proyecto académico.</p>
+    </div>
+  </footer>
+</body>
+</html>
