@@ -36,7 +36,7 @@
     },
     {
       id: 4,
-      title: "BOT DE TELEGRAM CON PYTHON Y DOCKER",
+      title: "BOT DE TELEGRAM",
       category: "python",
       categoryLabel: "Automatización e infraestructura",
       summary: "Bot de Telegram desarrollado en Python, contenerizado con Docker y desplegado en un servidor Linux.",
