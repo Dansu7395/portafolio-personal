@@ -18,10 +18,11 @@
       title: "CHECKER CC AMAZON",
       category: "web",
       categoryLabel: "Desarrollo web",
-      summary: "Aplicación web desarrollada con tecnologías frontend y backend, preparada para ejecutarse mediante Docker.",
-      description: "Proyecto web que integra HTML, JavaScript y PHP, con configuración de contenedores mediante Docker.",
+      summary: "Aplicación web desarrollada para verificar el estado de tarjetas, integrando tecnologías frontend y backend mediante una arquitectura contenerizada con Docker.",
+      description: "Proyecto web desarrollado con HTML, CSS, JavaScript y PHP que funciona como verificador de tarjetas de crédito y débito mediante la simulación automatizada del flujo de suscripción a Prime Video. Cuenta con una interfaz para gestionar consultas, procesamiento de solicitudes en el backend de Amazon y persistencia de datos con MongoDB. Su despliegue se realiza en contenedores Docker",
       technologies: ["HTML", "JavaScript", "PHP", "Docker", "MongoDB"],
       repository: "https://github.com/Dansu7395/checker-cc-amazon",
+      image: "../assets/img/proyectos/checker-cc-amazon.png",
     },
     {
       id: 3,
@@ -72,8 +73,6 @@
   const closeButton = document.querySelector("#close-sidebar");
   const detail = document.querySelector("#project-detail");
   const sidebarTitle = document.querySelector("#sidebar-title");
-
-  // if (!grid) return;
 
   const pageSize = 6;
   let currentPage = 1;
