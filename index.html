@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/index.css">
-  <script src="js/main.js" defer></script>
+  <script src="js/index.js" defer></script>
   <script src="js/opiniones.js" defer></script>
 </head>
 <body>
@@ -94,12 +94,12 @@
           <div class="form-row">
             <div class="form-field">
               <label for="nombre">Nombre</label>
-              <input id="nombre" name="nombre" type="text" maxlength="60" autocomplete="given-name" required>
+              <input id="nombre" name="nombre" type="text" minlength="3" maxlength="60" autocomplete="given-name" required>
               <small class="field-error" id="nombre-error"></small>
             </div>
             <div class="form-field">
               <label for="apellidos">Apellidos</label>
-              <input id="apellidos" name="apellidos" type="text" maxlength="60" autocomplete="family-name" required>
+              <input id="apellidos" name="apellidos" type="text" minlength="3" maxlength="60" autocomplete="family-name" required>
               <small class="field-error" id="apellidos-error"></small>
             </div>
           </div>
@@ -111,12 +111,12 @@
             </div>
             <div class="form-field">
               <label for="telefono">Teléfono</label>
-              <input id="telefono" name="telefono" type="tel" inputmode="tel" maxlength="20" autocomplete="tel">
+              <input id="telefono" name="telefono" type="tel" inputmode="tel" minlength="7" maxlength="20" pattern="[+0-9() -]{7,20}" title="Ingresa un teléfono válido (números, espacios, paréntesis o +)." autocomplete="tel">
             </div>
           </div>
           <div class="form-field">
             <label for="descripcion">Descripción del proyecto</label>
-            <textarea id="descripcion" name="descripcion" rows="5" required placeholder="Cuéntame brevemente qué tienes en mente..."></textarea>
+            <textarea id="descripcion" name="descripcion" rows="5" minlength="10" maxlength="1000" required placeholder="Cuéntame brevemente qué tienes en mente..."></textarea>
           </div>
           <button class="button button-primary form-submit" type="submit">Enviar correo <span aria-hidden="true">↗</span></button>
           <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
@@ -137,11 +137,11 @@
           <div class="form-row">
             <div class="form-field">
               <label for="opinion-nombre">Tu nombre</label>
-              <input id="opinion-nombre" name="nombre" type="text" maxlength="60" autocomplete="name" required>
+              <input id="opinion-nombre" name="nombre" type="text" minlength="3" maxlength="60" autocomplete="name" required>
             </div>
             <div class="form-field">
               <label for="opinion-relacion">¿Cómo conoces a Jesús?</label>
-              <input id="opinion-relacion" name="relacion" type="text" maxlength="60" placeholder="Ej. Compañero de estudio" required>
+              <input id="opinion-relacion" name="relacion" type="text" minlength="3" maxlength="60" placeholder="Ej. Compañero de estudio" required>
             </div>
           </div>
           <div class="form-field">
@@ -150,40 +150,13 @@
           </div>
           <div class="form-field">
             <label for="opinion-mensaje">Tu opinión</label>
-            <textarea id="opinion-mensaje" name="mensaje" rows="5" maxlength="500" placeholder="Escribe tu experiencia o comentario..." required></textarea>
+            <textarea id="opinion-mensaje" name="mensaje" rows="5" minlength="10" maxlength="500" placeholder="Escribe tu experiencia o comentario..." required></textarea>
           </div>
           <button class="button button-primary form-submit" type="submit">Guardar opinión</button>
           <p class="form-feedback" id="opinion-feedback" role="status" aria-live="polite"></p>
           <p class="form-note">Las opiniones de esta demostración se guardan únicamente en el navegador donde se escriben.</p>
         </form>
-        <div class="testimonial-grid" id="opinion-list" aria-live="polite">
-          <!-- Cinco opiniones iniciales de ejemplo; permanecen debajo del formulario -->
-          <article class="testimonial">
-            <p>“Se destaca por su interés en aprender y buscar soluciones cuando aparece un desafío.”</p>
-            <strong>Compañero de estudio</strong>
-            <span>Formación académica</span>
-          </article>
-          <article class="testimonial">
-            <p>“Tiene iniciativa para investigar nuevas herramientas y aplicarlas en sus proyectos.”</p>
-            <strong>Compañero de proyecto</strong>
-            <span>Desarrollo de una aplicación</span>
-          </article>
-          <article class="testimonial">
-            <p>“Es una persona responsable, perseverante y comprometida con lo que se propone.”</p>
-            <strong>Conocido</strong>
-            <span>Experiencia personal</span>
-          </article>
-          <article class="testimonial">
-            <p>“Aporta ideas, escucha sugerencias y busca mejorar el resultado del trabajo.”</p>
-            <strong>Compañero de estudio</strong>
-            <span>Actividades académicas</span>
-          </article>
-          <article class="testimonial">
-            <p>“Demuestra curiosidad por la tecnología y disposición para seguir fortaleciendo sus conocimientos.”</p>
-            <strong>Compañero de proyecto</strong>
-            <span>Trabajo práctico</span>
-          </article>
-        </div>
+        <div class="testimonial-grid" id="opinion-list" aria-live="polite"></div>
       </div>
     </section>
   </main>

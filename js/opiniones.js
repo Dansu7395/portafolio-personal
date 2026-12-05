@@ -4,12 +4,12 @@
   const form = document.querySelector("#opinion-form");
   const list = document.querySelector("#opinion-list");
   const feedback = document.querySelector("#opinion-feedback");
+
   const storageKey = "jdev-opiniones";
 
-  // Verifica que existan los elementos necesarios en el HTML.
   if (!form || !list || !feedback) return;
 
-  // Recupera las opiniones guardadas en el navegador.
+  // Recuperar las opiniones guardadas en este navegador.
   function loadOpinions() {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
@@ -19,19 +19,19 @@
     }
   }
 
-  // Crea una tarjeta para mostrar una opinión.
+  // Crear una tarjeta mediante el DOM.
   function createOpinionCard(opinion) {
     const article = document.createElement("article");
     article.className = "testimonial";
 
     const message = document.createElement("p");
-    message.textContent = `“${opinion.mensaje || ""}”`;
+    message.textContent = `“${opinion.mensaje}”`;
 
     const author = document.createElement("strong");
-    author.textContent = opinion.nombre || "Usuario";
+    author.textContent = opinion.nombre;
 
     const relation = document.createElement("span");
-    relation.textContent = opinion.relacion || "";
+    relation.textContent = opinion.relacion;
 
     article.append(message, author, relation);
 
@@ -44,14 +44,23 @@
     return article;
   }
 
-  // Carga las opiniones guardadas.
-  // IMPORTANTE: no se utiliza replaceChildren(),
-  // para conservar las opiniones demostrativas del HTML.
-  loadOpinions().forEach((opinion) => {
-    list.append(createOpinionCard(opinion));
-  });
+  // Mostrar únicamente las opiniones recuperadas de localStorage.
+  function renderOpinions() {
+    list.replaceChildren();
 
-  // Evento para enviar una nueva opinión.
+    loadOpinions().forEach((opinion) => {
+      if (
+        opinion &&
+        typeof opinion.nombre === "string" &&
+        typeof opinion.relacion === "string" &&
+        typeof opinion.mensaje === "string"
+      ) {
+        list.append(createOpinionCard(opinion));
+      }
+    });
+  }
+
+  // Guardar una opinión nueva.
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -66,35 +75,39 @@
       mensaje: String(data.get("mensaje") || "").trim()
     };
 
-    // Validación de campos obligatorios.
-    if (!opinion.nombre || !opinion.relacion || !opinion.mensaje) {
-      feedback.textContent = "Completa tu nombre, relación y opinión.";
+    // Validaciones adicionales de contenido.
+    if (
+      opinion.nombre.length < 3 ||
+      opinion.relacion.length < 3 ||
+      opinion.mensaje.length < 10
+    ) {
+      feedback.textContent =
+        "El nombre y la relación requieren al menos 3 caracteres y la opinión 10 caracteres.";
       return;
     }
 
     try {
       const opinions = loadOpinions();
 
-      // Guarda la nueva opinión al principio de la lista.
+      // La opinión más reciente aparece primero.
       opinions.unshift(opinion);
 
-      // Conserva como máximo 30 opiniones.
+      // Limitar el almacenamiento a 30 opiniones.
       localStorage.setItem(
         storageKey,
         JSON.stringify(opinions.slice(0, 30))
       );
 
-      // Agrega la tarjeta sin eliminar las opiniones existentes.
-      list.prepend(createOpinionCard(opinion));
-
       form.reset();
+      feedback.textContent = "¡Gracias! Tu opinión se guardó correctamente.";
 
-      feedback.textContent =
-        "¡Gracias! Tu opinión se agregó correctamente.";
-
+      renderOpinions();
     } catch {
       feedback.textContent =
         "No fue posible guardar la opinión en este navegador.";
     }
   });
+
+  // Cargar las opiniones al entrar a la página.
+  renderOpinions();
 })();
