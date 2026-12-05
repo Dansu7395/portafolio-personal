@@ -36,13 +36,14 @@
     },
     {
       id: 4,
-      title: "BOT DE TELEGRAM",
+      title: "BOT DE TELEGRAM CON PYTHON Y DOCKER",
       category: "python",
-      categoryLabel: "Automatización",
-      summary: "Bot desarrollado en Python que responde a comandos y entrega información de servicios o APIs.",
-      description: "Aplicación de Python que recibe comandos de Telegram, procesa las solicitudes y devuelve respuestas al usuario. El repositorio del proyecto se añadirá próximamente.",
-      technologies: ["Python", "Telegram Bot API", "Docker"],
-      repository: "",
+      categoryLabel: "Automatización e infraestructura",
+      summary: "Bot de Telegram desarrollado en Python, contenerizado con Docker y desplegado en un servidor Linux.",
+      description: "Aplicación desarrollada en Python que interactúa con los usuarios mediante comandos de Telegram. Incluye funciones para consultar información del servidor, como su dirección IP pública y el User-Agent, además de mostrar información del entorno de ejecución. El proyecto se prepara y ejecuta mediante Docker y Docker Compose, y se despliega en un servidor Linux.",
+      technologies: ["Python", "Telegram Bot API", "Docker", "Docker Compose", "Linux", "AWS"],
+      repository: "https://github.com/Dansu7395/telegram-bot-docker",
+      image: "../assets/img/proyectos/telegram-bot-docker.png",
     },
     {
       id: 5,
@@ -55,16 +56,7 @@
       repository: "",
       image: "../assets/img/proyectos/portafolio.png",
     },
-    {
-      id: 6,
-      title: "DESPLIEGUE CON DOCKER",
-      category: "systems",
-      categoryLabel: "Infraestructura",
-      summary: "Contenerización y despliegue de aplicaciones en un entorno Linux.",
-      description: "Práctica técnica de empaquetado y despliegue mediante Dockerfile y Docker Compose, con configuración de servicios en un servidor Linux. El enlace del repositorio se añadirá posteriormente.",
-      technologies: ["Docker", "Docker Compose", "Linux", "AWS"],
-      repository: "",
-    }
+
   ];
 
   let loadedProjects = [];
