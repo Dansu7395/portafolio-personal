@@ -38,8 +38,8 @@
     {
       id: 4,
       title: "BOT DE TELEGRAM",
-      category: "python",
-      categoryLabel: "Automatización e infraestructura",
+      category: "systems",
+      categoryLabel: "Infraestructura",
       summary: "Bot de Telegram desarrollado en Python, contenerizado con Docker y desplegado en un servidor Linux.",
       description: "Aplicación desarrollada en Python que interactúa con los usuarios mediante comandos de Telegram. Incluye funciones para consultar información del servidor, como su dirección IP pública y el User-Agent, además de mostrar información del entorno de ejecución. El proyecto se prepara y ejecuta mediante Docker y Docker Compose, y se despliega en un servidor Linux.",
       technologies: ["Python", "Telegram Bot API", "Docker", "Docker Compose", "Linux", "AWS"],
@@ -54,10 +54,9 @@
       summary: "Sitio web personal para presentar perfil, habilidades, proyectos y medios de contacto.",
       description: "Sitio web desarrollado con HTML semántico, CSS y JavaScript. Incluye navegación entre páginas, filtros de proyectos y formularios demostrativos.",
       technologies: ["HTML", "CSS", "JavaScript"],
-      repository: "",
+      repository: "https://github.com/Dansu7395/portafolio-personal",
       image: "../assets/img/proyectos/portafolio.png",
     },
-
   ];
 
   let loadedProjects = [];
