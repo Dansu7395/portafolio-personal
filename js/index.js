@@ -87,8 +87,8 @@
           "Se abrirá tu aplicación de correo. Revisa el mensaje y pulsa Enviar para completar el envío.";
       }
 
-      // mailto abre el cliente de correo; no envía el mensaje automáticamente.
-      window.location.href = `mailto:?subject=${subject}&body=${body}`;
+      // mailto abre el cliente de correo con el destinatario, no envía el mensaje automáticamente.
+      window.location.href = `mailto:jesussuescun14@gmail.com?subject=${subject}&body=${body}`;
     });
   }
 })();
