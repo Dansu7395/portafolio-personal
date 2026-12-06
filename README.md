@@ -2,62 +2,63 @@
 
 Portafolio web personal desarrollado con **HTML5 semántico, CSS3 y JavaScript**. Presenta el perfil, la formación e intereses, proyectos, propuesta de valor, tecnologías conocidas y medios de contacto.
 
-> **Estado de la entrega:** avance de maquetación. Los formularios son demostrativos y no utilizan un servidor ni una base de datos.
+> **Estado del proyecto:** versión académica final de portafolio personal. Los formularios funcionan en el navegador; no utilizan un servidor backend ni una base de datos.
 
-## 2. Descripción de las vistas
+## 1. Descripción de las vistas
 
-### 2.1 Inicio — `index.html`
+### 1.1 Inicio — `index.html`
 
 Es la página principal y punto de entrada del portafolio. Contiene:
 
-- **Navegación principal:** marca JDev. y enlaces a Inicio, Proyectos, Propuesta de valor y Contacto.
-- **Presentación (hero):** saludo, nombre, perfil profesional, descripción breve, enlaces para visitar proyectos y contactar, y una imagen de perfil.
-- **Biografía:** tres tarjetas que describen formación, intereses y enfoque.
-- **Contacto:** información introductoria, enlaces a redes y formulario con nombre, apellidos, correo, teléfono y descripción del proyecto.
-- **Opiniones:** formulario para registrar comentarios y tarjetas de opiniones demostrativas.
+- **Navegación principal:** marca JDev. y enlaces a Presentación, Proyectos, Propuesta de valor y Contacto.
+- **Presentación (hero):** saludo, perfil, descripción breve, enlaces de navegación e imagen de perfil.
+- **Biografía:** tres tarjetas que presentan la formación, los intereses tecnológicos y el enfoque práctico.
+- **Contacto:** texto introductorio, enlaces a GitHub, LinkedIn, Instagram y Facebook, y formulario con nombre, apellidos, correo, teléfono y descripción del proyecto.
+- **Opiniones:** formulario para registrar comentarios y sección donde se muestran las opiniones guardadas en el navegador.
 - **Pie de página:** marca, descripción del portafolio y año actualizado mediante JavaScript.
 
-### 2.2 Proyectos — `vistas/proyectos.html`
+### 1.2 Proyectos — `vistas/proyectos.html`
 
-Presenta el catálogo de proyectos mediante tarjetas generadas con JavaScript. Contiene:
+Presenta el catálogo de proyectos mediante tarjetas generadas dinámicamente con JavaScript. Contiene:
 
 - **Introducción:** título y texto contextual del catálogo.
-- **Filtros:** selector de categoría, campo de búsqueda y botón para limpiar filtros.
+- **Filtros:** selector de categoría, campo de búsqueda y botón para limpiar los filtros.
 - **Resultados:** contador de proyectos encontrados.
-- **Tarjetas:** imagen o símbolo, categoría, título, resumen, tecnologías y acción “Ver detalles”.
-- **Panel lateral de detalle:** imagen, descripción, categoría, enlace al repositorio GitHub y tecnologías.
-- **Paginación:** controles para navegar entre páginas cuando la cantidad de resultados lo requiere.
+- **Tarjetas:** imagen representativa, categoría, título, resumen, tecnologías y acción «Ver detalles».
+- **Panel lateral de detalle:** imagen, descripción, categoría, enlace al repositorio de GitHub cuando está disponible y tecnologías utilizadas.
+- **Paginación:** controles que se muestran cuando los resultados ocupan más de una página.
 - **Pie de página.**
 
-Los seis proyectos cargados en el arreglo de datos son: Sistema Académico, Checker CC Amazon, Gestión de Usuarios, Bot de Telegram, Portafolio Personal y Despliegue con Docker.
+Los cinco proyectos incluidos actualmente son: Sistema Académico, Checker CC Amazon, Gestión de Usuarios, Bot de Telegram y Portafolio Personal.
 
-### 2.3 Propuesta de valor — `vistas/propuesta.html`
+Las categorías disponibles son Desarrollo web, Aplicación de escritorio, Backend / API REST e Infraestructura.
+
+### 1.3 Propuesta de valor — `vistas/propuesta.html`
 
 Explica el enfoque de trabajo y las áreas en las que se aplican los conocimientos. Contiene:
 
-- **Presentación de la propuesta:** mensaje principal y acceso a contacto.
-- **Qué puedo aportar:** cuatro elementos: desarrollo web, automatización, organización técnica y aprendizaje continuo.
-- **Proceso de trabajo:** cuatro pasos: comprender, planificar, construir y mejorar.
-- **Herramientas y conocimientos:** tabla semántica que organiza tecnologías por área: desarrollo frontend, desarrollo backend, bases de datos e infraestructura.
+- **Presentación de la propuesta:** mensaje principal y acceso a la sección de contacto.
+- **Qué puedo aportar:** elementos relacionados con desarrollo web, automatización, organización técnica y aprendizaje continuo.
+- **Proceso de trabajo:** etapas para comprender, planificar, construir y mejorar una solución.
+- **Herramientas y conocimientos:** tabla semántica que organiza tecnologías por áreas: desarrollo frontend, desarrollo backend, bases de datos e infraestructura.
 - **Pie de página.**
 
-## 3. Requerimientos por vista
+## 2. Requerimientos por vista
 
-### 3.1 Inicio
+### 2.1 Inicio
 
 | Código | Requerimiento |
 |---|---|
-| RF-I01 | Mostrar la navegación principal y permitir acceder a las demás vistas. |
-| RF-I02 | Presentar el nombre, perfil, descripción e imagen del titular del portafolio. |
+| RF-I01 | Mostrar la navegación principal y permitir acceder a las demás vistas y secciones. |
+| RF-I02 | Presentar el perfil, la descripción y la imagen del titular del portafolio. |
 | RF-I03 | Mostrar la información biográfica organizada en tarjetas. |
 | RF-I04 | Permitir diligenciar el formulario de contacto con los campos definidos en la interfaz. |
-| RF-I05 | Validar los campos obligatorios y el formato del correo mediante la validación del navegador. |
+| RF-I05 | Validar los campos obligatorios y el formato del correo mediante las validaciones del navegador y comprobaciones adicionales en JavaScript. |
 | RF-I06 | Preparar un mensaje de correo con los datos ingresados y abrir el cliente de correo mediante `mailto:`. |
 | RF-I07 | Permitir registrar opiniones con nombre, relación, contexto opcional y mensaje. |
 | RF-I08 | Guardar las opiniones en `localStorage` del navegador y mostrarlas en tarjetas. |
-| RF-I09 | Mostrar opiniones demostrativas iniciales debajo del formulario. |
 
-### 3.2 Proyectos
+### 2.2 Proyectos
 
 | Código | Requerimiento |
 |---|---|
@@ -73,13 +74,13 @@ Explica el enfoque de trabajo y las áreas en las que se aplican los conocimient
 | RF-P10 | Mostrar controles de paginación cuando existan varias páginas de resultados. |
 | RF-P11 | Cargar los datos mediante una función que retorna una Promesa y gestionar posibles errores con `catch()`. |
 
-### 3.3 Propuesta de valor
+### 2.3 Propuesta de valor
 
 | Código | Requerimiento |
 |---|---|
 | RF-V01 | Presentar el propósito y enfoque de la propuesta de valor. |
 | RF-V02 | Mostrar las áreas de aporte mediante una lista de servicios. |
-| RF-V03 | Describir el proceso de trabajo en cuatro pasos. |
+| RF-V03 | Describir el proceso de trabajo. |
 | RF-V04 | Mostrar una tabla semántica de áreas y tecnologías relacionadas. |
 | RF-V05 | Permitir navegar desde la propuesta hacia el formulario de contacto. |
 
@@ -91,21 +92,22 @@ Explica el enfoque de trabajo y las áreas en las que se aplican los conocimient
 - **RG-04:** identificar los campos de formulario mediante etiquetas asociadas a sus controles.
 - **RG-05:** proporcionar textos alternativos para imágenes informativas y etiquetas accesibles para controles interactivos.
 
-## 4. Características de las partes del sistema
+## 3. Características de las partes del sistema
 
 | Parte | Archivos | Características |
 |---|---|---|
 | Estructura de páginas | `index.html`, `vistas/proyectos.html`, `vistas/propuesta.html` | Estructura semántica, navegación entre vistas y contenido organizado por secciones. |
 | Estilos compartidos | `css/base.css` | Variables de color, estilos base, navegación, botones, formularios, contenedores y pie de página. |
-| Estilos de Inicio | `css/index.css` | Presentación, biografía, formulario de contacto y opiniones. |
+| Estilos de Presentación | `css/index.css` | Presentación, biografía, formulario de contacto y opiniones. |
 | Estilos de Proyectos | `css/proyectos.css` | Filtros, tarjetas, resultados, paginación y panel lateral. |
 | Estilos de Propuesta | `css/propuesta.css` | Secciones de servicios, proceso y tabla de conocimientos. |
-| Interacciones generales | `js/main.js` | Menú de navegación, actualización del año y preparación del correo de contacto. |
+| Interacciones generales | `js/index.js` | Menú de navegación, actualización del año, validación y preparación del correo de contacto. |
 | Opiniones | `js/opiniones.js` | Validación del formulario, creación de tarjetas y almacenamiento local mediante `localStorage`. |
 | Catálogo | `js/proyectos.js` | Arreglo de proyectos, creación de tarjetas, filtros, búsqueda, paginación, panel de detalles y carga mediante Promesa. |
-| Recursos gráficos | `assets/img/` | Imagen de perfil e imágenes representativas de algunos proyectos. |
+| Recursos gráficos | `assets/img/` | Imagen de perfil e imágenes representativas de los proyectos. |
+| Documentación | `docs/Maquetacion_del_sistema.pdf` | Documento de maquetación del sistema. |
 
-## 5. Procedimiento para poner en funcionamiento el proyecto
+## 4. Procedimiento para poner en funcionamiento el proyecto
 
 ### Requisitos
 
@@ -113,7 +115,7 @@ Explica el enfoque de trabajo y las áreas en las que se aplican los conocimient
 - Editor de código, por ejemplo Visual Studio Code.
 - Extensión Live Server (recomendada para ejecutar el sitio localmente).
 
-No se requiere instalar Node.js, PHP, un servidor backend, base de datos ni dependencias de terceros para esta versión.
+No se requiere instalar Node.js, PHP, un servidor backend, una base de datos ni dependencias de terceros para esta versión.
 
 ### Ejecución con Visual Studio Code
 
@@ -123,9 +125,9 @@ No se requiere instalar Node.js, PHP, un servidor backend, base de datos ni depe
 4. Instalar la extensión **Live Server**, si todavía no está instalada.
 5. Abrir `index.html`.
 6. Hacer clic derecho y seleccionar **Open with Live Server**.
-7. Navegar por las vistas Inicio, Proyectos y Propuesta de valor desde el menú principal.
+7. Navegar por las vistas Presentación, Proyectos y Propuesta de valor desde el menú principal.
 
-También es posible abrir `index.html` directamente en un navegador. Live Server es la opción recomendada para trabajar durante el desarrollo.
+También es posible abrir `index.html` directamente en un navegador. Live Server es la opción recomendada durante el desarrollo.
 
 ### Estructura de carpetas
 
@@ -141,34 +143,37 @@ JDev_Portafolio/
 │   ├── proyectos.css
 │   └── propuesta.css
 ├── js/
-│   ├── main.js
+│   ├── index.js
 │   ├── opiniones.js
 │   └── proyectos.js
 ├── assets/
 │   └── img/
-│       ├── perfil.svg
+│       ├── perfil.png
 │       └── proyectos/
+│           ├── checker-cc-amazon.png
 │           ├── javafx.png
+│           ├── portafolio.png
 │           ├── springboot.png
-│           └── portafolio.png
+│           └── telegram-bot-docker.png
 └── docs/
     └── Maquetacion_del_sistema.pdf
 ```
 
-## 6. Consideraciones y alcance actual
+## 5. Consideraciones y alcance actual
 
-- El formulario de contacto no envía datos a un servidor. Construye un enlace `mailto:` para abrir la aplicación de correo del dispositivo.
-- Las opiniones se guardan en `localStorage`; por tanto, solo están disponibles en el navegador y dispositivo donde se registran. No existe una base de datos compartida ni moderación centralizada.
-- La función `loadProjects()` devuelve una Promesa que resuelve inmediatamente con el arreglo local de proyectos. Es una demostración del uso de Promesas, no una consulta a una API.
-- Los proyectos que todavía no tienen URL de repositorio se muestran como “Próximamente”.
-- La imagen de perfil es actualmente un recurso SVG provisional y puede reemplazarse por una fotografía propia.
+- **Formulario de contacto:** no envía datos a un servidor. Después de validar la información, construye un enlace `mailto:` dirigido al correo configurado para abrir la aplicación de correo del dispositivo. El usuario debe revisar y enviar el mensaje desde esa aplicación.
+- **Opiniones:** se guardan en `localStorage`; por tanto, solo están disponibles en el navegador y dispositivo donde se registran. No existe una base de datos compartida ni moderación centralizada. Se conservan como máximo 30 opiniones en el almacenamiento local.
+- **Carga de proyectos:** la función `loadProjects()` devuelve una Promesa que resuelve con el arreglo local de proyectos. Es una demostración del uso de Promesas, no una consulta a una API o base de datos.
+- **Repositorios:** el panel de detalles muestra un enlace a GitHub cuando el proyecto tiene una URL registrada.
+- **Paginación:** está implementada para mostrar controles cuando los resultados superan el tamaño de página configurado.
 
-## 7. Tecnologías utilizadas
+## 6. Tecnologías utilizadas
 
-- HTML5 semántico.
-- CSS3.
-- JavaScript (DOM, eventos, arreglos, objetos, funciones, condicionales, iteradores, Promesas y `localStorage`).
-- Google Fonts: DM Sans (requiere conexión a Internet para cargar la fuente externa).
+- **HTML5:** estructura semántica y formularios.
+- **CSS3:** estilos, distribución de componentes y presentación visual.
+- **JavaScript:** manipulación del DOM, eventos, arreglos, objetos, funciones, validaciones, Promesas y `localStorage`.
+- **Google Fonts — DM Sans:** tipografía externa que requiere conexión a Internet para cargarse.
 
 ---
+
 **Proyecto académico — JDev.**
