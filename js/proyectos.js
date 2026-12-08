@@ -73,7 +73,7 @@
   const detail = document.querySelector("#project-detail");
   const sidebarTitle = document.querySelector("#sidebar-title");
 
-  const pageSize = 6;
+  const pageSize = 3;
   let currentPage = 1;
 
   function filteredProjects() {
